@@ -23,3 +23,16 @@ IMPORTANT
 - Le serveur doit être en ligne et ses routes administrateur doivent être disponibles.
 - Android demandera toujours à l'utilisateur de confirmer l'installation d'un APK.
 - La compilation n'a pas été exécutée sur GitHub depuis ce ZIP ; le résultat sera confirmé par Actions.
+
+
+MODIFICATIONS DE CETTE VERSION
+- Connexion avec un compte administrateur déjà créé : formulaire « Se connecter ».
+- Création de compte conservée ; après connexion ou inscription réussie, l'écran d'authentification est masqué et le tableau de bord s'affiche directement.
+- Correction de l'attribut HTML hidden pour que les écrans masqués ne restent pas visibles à cause des règles CSS.
+- Suppression du bouton « Quitter » dans la barre supérieure.
+- Action de modification des applications rendue explicite : bouton « Mettre à jour l'application ».
+- Dans le formulaire de modification, le nouvel APK est facultatif : si aucun APK n'est sélectionné, l'ancien fichier reste conservé ; si un nouvel APK est sélectionné, il remplace l'ancien fichier sur le serveur.
+- Les modifications sont envoyées à la route existante PUT /api/admin/apps/{id}. Le compte et les applications restent gérés par le même serveur.
+
+NOTE
+Le fichier app-debug.apk éventuellement présent dans une ancienne archive n'est pas inclus dans cette archive source mise à jour : reconstruisez l'APK avec GitHub Actions pour obtenir la nouvelle interface.
