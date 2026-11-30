@@ -57,10 +57,8 @@ jobs:
 
       - name: Préparer les ressources graphiques Android
         run: |
-          python3 -m venv .venv
-          .venv/bin/python -m pip install --upgrade pip
-          .venv/bin/python -m pip install Pillow
-          .venv/bin/python - <<'PY'
+          python3 -m pip install --user Pillow
+          python3 - <<'PY'
           from pathlib import Path
           from PIL import Image, ImageOps
 
